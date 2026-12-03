@@ -4,6 +4,7 @@ import { raiseAlert } from "./alerts";
 import { db } from "./db";
 import { DAY, renewalDateFor } from "./dates";
 import { cancelScheduledEmails, sendMemberEmail } from "./email/send";
+import type { ImportPerson } from "./import-file";
 import { stripe } from "./stripe";
 import {
   addToPrivateSpaces,
@@ -60,22 +61,28 @@ export async function registerInterest(input: {
   return member;
 }
 
-/** Import the existing interest list. Emails are lower-cased and duplicates merged. No email is sent. */
-export async function importInterest(rows: { firstName: string; lastName: string; email: string }[]) {
+/**
+ * Import or re-import the interest list. Emails are lower-cased and duplicates merged. No email is sent.
+ * Only contact details change: a filled-in cell replaces what is stored, a blank cell leaves it alone.
+ * Stage, payment, consent, dates and email history are never touched.
+ */
+export async function importInterest(rows: ImportPerson[]) {
   let created = 0;
   let updated = 0;
   for (const r of rows) {
     const email = normaliseEmail(r.email);
     if (!email.includes("@")) continue;
-    const existing = await db().member.findUnique({ where: { email } });
+    const details = Object.fromEntries(
+      (["firstName", "lastName", "phone", "country", "jobTitle", "organisation", "describesYou", "whyJoin"] as const)
+        .map((k) => [k, r[k]?.trim()] as const)
+        .filter(([, v]) => v),
+    ) as Partial<Pick<ImportPerson, "firstName" | "lastName" | "phone" | "country" | "jobTitle" | "organisation" | "describesYou" | "whyJoin">>;
+    const existing = await db().member.findUnique({ where: { email }, select: { id: true } });
     if (existing) {
-      await db().member.update({
-        where: { email },
-        data: { firstName: existing.firstName || r.firstName, lastName: existing.lastName || r.lastName },
-      });
+      if (Object.keys(details).length) await db().member.update({ where: { id: existing.id }, data: details });
       updated++;
     } else {
-      await db().member.create({ data: { email, firstName: r.firstName, lastName: r.lastName, emailConsent: true } });
+      await db().member.create({ data: { firstName: "", lastName: "", ...details, email, emailConsent: true } });
       created++;
     }
   }

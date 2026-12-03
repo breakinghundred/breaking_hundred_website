@@ -311,15 +311,16 @@ export function SettingsHelp() {
         <p><b>Your network&apos;s web address</b> is the address of your network&apos;s home page, for example <code>https://yourname.mn.co</code>. <b>Invite link</b>: in Mighty Networks, use the <b>Invite</b> option and copy the shareable invite link.</p>
       </Part>
 
-      <Part title="Add people from a file">
+      <Part title="Add or update people from a file">
         <ol>
           <li>Open your list in Excel or Google Sheets.</li>
-          <li>Make sure row 1 has headings: <b>First name</b>, <b>Last name</b> and <b>Email</b>. (One <b>Name</b> column instead of first and last is fine.) Other columns are ignored.</li>
+          <li>Make sure row 1 has headings: <b>First name</b>, <b>Last name</b> and <b>Email</b>. (One <b>Name</b> column instead of first and last is fine.) You can also include <b>Phone</b>, <b>Country</b>, <b>Job title</b>, <b>Organisation</b>, <b>Which best describes you</b> and <b>Why join</b>. Other columns are ignored.</li>
           <li>Save it as a file. In Excel: <b>File → Save As</b>, choose <b>Excel Workbook (.xlsx)</b> or <b>CSV</b>. In Google Sheets: <b>File → Download → Microsoft Excel (.xlsx)</b> or <b>Comma-separated values (.csv)</b>.</li>
           <li>Click the dashed box on this page and pick the file. Its name appears in the box.</li>
-          <li>Press <b>Add to the list</b>. A message says how many were added, how many were already on the list, and how many rows were skipped because they had no valid email.</li>
+          <li>Press <b>Add to the list</b>. A message says how many were added, how many already on the list had their details updated, and how many rows were skipped because they had no valid email.</li>
         </ol>
-        <p>Nobody is emailed when you do this. They get their payment link when <b>Send payment links</b> is pressed on the dashboard.</p>
+        <p><b>Uploading again to update details.</b> People are matched by email. A filled-in cell replaces what we have; a blank cell leaves it as it is. Their stage, payment, email history and dates are never changed. Countries can be written as names (<i>United Kingdom</i>) or codes (<i>GB</i>). &ldquo;Which best describes you&rdquo; must match one of the choices on the interest form, such as <i>Senior leader or executive</i>. Anything not recognised is left as before, and the message tells you how many.</p>
+        <p>Nobody is emailed when you do this. New people get their payment link when <b>Send payment links</b> is pressed on the dashboard.</p>
       </Part>
 
       <Part title="Automatic emails and connections">

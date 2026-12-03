@@ -96,12 +96,13 @@ export async function importAction(_prev: AdminState, formData: FormData): Promi
       const msg = e instanceof Error ? e.message : "";
       throw new Error(msg.startsWith("Please") ? msg : "Please check the file: it couldn't be read. Save it as CSV or .xlsx and try again.");
     }
-    const { people, skipped } = result;
+    const { people, skipped, unclear } = result;
     if (!people.length) throw new Error("No email addresses found. Please check the file has a column of email addresses.");
     const r = await importInterest(people);
     const parts = [`Added ${r.created} new ${r.created === 1 ? "person" : "people"}`];
-    if (r.updated) parts.push(`${r.updated} ${r.updated === 1 ? "was" : "were"} already on the list`);
+    if (r.updated) parts.push(`updated the details of ${r.updated} ${r.updated === 1 ? "person" : "people"} already on the list (stage and payment unchanged)`);
     if (skipped) parts.push(`${skipped} ${skipped === 1 ? "row was" : "rows were"} skipped because ${skipped === 1 ? "it had" : "they had"} no valid email address`);
+    if (unclear) parts.push(`${unclear} country or "describes you" ${unclear === 1 ? "cell wasn't" : "cells weren't"} recognised and ${unclear === 1 ? "was" : "were"} left as before`);
     return `${parts.join("; ")}.`;
   }, true);
 }

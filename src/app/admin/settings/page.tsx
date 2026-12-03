@@ -264,18 +264,25 @@ export default async function SettingsPage() {
 
           <section className="detail-card settings-card" id="import">
             <header className="settings-card-head">
-              <h2>Add people from a file</h2>
+              <h2>Add or update people from a file</h2>
               <span className="badge grey">{people} {people === 1 ? "person" : "people"} on the list</span>
             </header>
             <ol className="settings-steps small">
               <li>
                 In Excel or Google Sheets, make sure there are columns headed <b>First name</b>, <b>Last name</b> and{" "}
-                <b>Email</b>. A single <b>Name</b> column works too.
+                <b>Email</b>. A single <b>Name</b> column works too. You can also add <b>Phone</b>, <b>Country</b>,{" "}
+                <b>Job title</b>, <b>Organisation</b>, <b>Which best describes you</b> and <b>Why join</b>.
               </li>
               <li>Save or download it as an Excel file (.xlsx) or as CSV.</li>
-              <li>Choose the file below and press <b>Add to the list</b>. People already on the list aren&apos;t added twice.</li>
+              <li>
+                Choose the file below and press <b>Add to the list</b>. People already on the list aren&apos;t added twice:
+                their details are updated from the file instead. A blank cell leaves what we have.
+              </li>
             </ol>
-            <p className="small muted">Nobody is emailed now. They get their payment link when you press <em>Send payment links</em> on the dashboard.</p>
+            <p className="small muted">
+              Uploading again is safe. It never changes anyone&apos;s stage, payment or emails, and nobody is emailed now. New
+              people get their payment link when you press <em>Send payment links</em> on the dashboard.
+            </p>
             <ImportForm />
           </section>
 
